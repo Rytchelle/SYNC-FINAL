@@ -1,0 +1,522 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== MODO CLARO (Light Mode) - Tema Azul com Alto Contraste ===== */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #3b82f6;
+  --accent: #dbeafe;
+  
+  /* Cores de fundo - Azul claro suave */
+  --bg: #f0f5ff;
+  --bg-secondary: #e8f0fe;
+  --bg-tertiary: #dbeafe;
+  --bg-card: #f8faff;
+  
+  /* Cores de texto - ALTO CONTRASTE CORRIGIDO */
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --muted: #475569;
+  
+  /* Cores de borda - mais visíveis */
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  
+  /* Cores semânticas - mais escuras para melhor contraste */
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --info: #0369a1;
+  --info-bg: #e0f2fe;
+  
+  /* Gradiente de fundo - azul suave */
+  --bg-gradient-start: #f0f5ff;
+  --bg-gradient-end: #e8f0fe;
+  --bg-gradient: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  
+  /* Sombras - mais sutis */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== MODO ESCURO (Dark Mode) ===== */
+.dark {
+  --primary: #f38220;
+  --primary-dark: #ff9a40;
+  --primary-light: #ffb366;
+  --accent: #2d3748;
+  
+  /* Cores de fundo - Dark */
+  --bg: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-card: #1e293b;
+  
+  /* Cores de texto - ALTO CONTRASTE para dark mode */
+  --text: #f1f5f9;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-light: #94a3b8;
+  
+  /* Cores de borda - Dark */
+  --border: #334155;
+  --border-light: #475569;
+  
+  /* Cores semânticas - Dark (mais vibrantes) */
+  --success: #22c55e;
+  --success-bg: #14532d;
+  --danger: #ef4444;
+  --danger-bg: #7f1d1d;
+  --warning: #fbbf24;
+  --warning-bg: #78350f;
+  --info: #38bdf8;
+  --info-bg: #0c4a6e;
+  
+  /* Gradiente de fundo - Dark */
+  --bg-gradient-start: #0f172a;
+  --bg-gradient-end: #1e293b;
+  --bg-gradient: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  
+  /* Sombras - Dark */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans', Arial, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===== CLASSES UTILITÁRIAS DE CONTRASTE ===== */
+
+/* Texto com alto contraste */
+.text-high-contrast {
+  color: var(--text) !important;
+}
+
+.text-medium-contrast {
+  color: var(--text-secondary) !important;
+}
+
+.text-low-contrast {
+  color: var(--text-muted) !important;
+}
+
+/* Backgrounds */
+.bg-app {
+  background-color: var(--bg);
+}
+
+.bg-card {
+  background-color: var(--bg-card);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+/* Bordas */
+.border-app {
+  border-color: var(--border);
+}
+
+/* Cards com contraste adequado */
+.card-contrast {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.dark .card-contrast {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+}
+
+/* Labels e textos de formulário */
+.label-text {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.dark .label-text {
+  color: var(--text-secondary);
+}
+
+/* Inputs com contraste */
+.input-contrast {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.input-contrast::placeholder {
+  color: var(--text-light);
+}
+
+.dark .input-contrast {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Status badges com contraste */
+.badge-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-warning {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-info {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+
+/* ===== CORREÇÕES DE CONTRASTE PARA MODO CLARO ===== */
+
+/* Títulos e textos principais - modo claro */
+:root:not(.dark) .text-gray-900 {
+  color: #0f172a !important;
+}
+
+:root:not(.dark) .text-gray-800 {
+  color: #1e293b !important;
+}
+
+:root:not(.dark) .text-gray-700 {
+  color: #334155 !important;
+}
+
+:root:not(.dark) .text-gray-600 {
+  color: #475569 !important;
+}
+
+:root:not(.dark) .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* Textos secundários com melhor contraste no modo claro */
+:root:not(.dark) .text-gray-400 {
+  color: #64748b !important;
+}
+
+/* Garantir que textos em cards brancos tenham bom contraste */
+:root:not(.dark) [class*="bg-white"] .text-gray-600,
+:root:not(.dark) [class*="bg-white"] .text-gray-500,
+:root:not(.dark) [class*="bg-white"] .text-gray-400 {
+  color: #475569 !important;
+}
+
+/* Labels de KPI cards */
+:root:not(.dark) .uppercase.tracking-wide {
+  color: #334155 !important;
+}
+
+/* Descrições e subtítulos */
+:root:not(.dark) p[class*="text-base"][class*="text-gray"] {
+  color: #475569 !important;
+}
+
+/* Textos em fundos claros */
+:root:not(.dark) .bg-gray-50 span,
+:root:not(.dark) .bg-gray-50 p,
+:root:not(.dark) .bg-gray-100 span,
+:root:not(.dark) .bg-gray-100 p {
+  color: #334155;
+}
+
+/* Forçar contraste em textos secundários no modo claro */
+:root:not(.dark) .text-gray-600 {
+  color: #475569 !important;
+}
+
+:root:not(.dark) .text-gray-500 {
+  color: #475569 !important;
+}
+
+/* Melhorar contraste de placeholders */
+:root:not(.dark) input::placeholder,
+:root:not(.dark) textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Garantir que textos em cards com fundo branco tenham bom contraste */
+:root:not(.dark) .bg-white.rounded-xl p,
+:root:not(.dark) .bg-white.rounded-2xl p,
+:root:not(.dark) .bg-white.shadow-lg p,
+:root:not(.dark) .bg-white.shadow-md p {
+  color: #334155;
+}
+
+/* Cards no modo claro - fundo azulado suave */
+:root:not(.dark) .bg-white {
+  background-color: #f8faff !important;
+}
+
+:root:not(.dark) .bg-gray-50 {
+  background-color: #f0f5ff !important;
+}
+
+:root:not(.dark) .bg-gray-100 {
+  background-color: #e8f0fe !important;
+}
+
+/* Labels de formulários - apenas em fundos claros */
+:root:not(.dark) .bg-white label,
+:root:not(.dark) .bg-gray-50 label,
+:root:not(.dark) .bg-gray-100 label,
+:root:not(.dark) [style*="background-color: #ffffff"] label,
+:root:not(.dark) [style*="backgroundColor: '#ffffff'"] label {
+  color: #334155;
+}
+
+/* Preservar cores brancas em elementos com fundo colorido/escuro (Sidebar, Header, etc) */
+:root:not(.dark) [class*="bg-gradient-to-b"] *,
+:root:not(.dark) [class*="bg-gradient-to-r"] *,
+:root:not(.dark) [class*="from-\[var\(--primary\)\]"] *,
+:root:not(.dark) nav *,
+:root:not(.dark) header * {
+  color: inherit;
+}
+
+/* Forçar texto branco no Sidebar */
+:root:not(.dark) [class*="bg-gradient-to-b"][class*="from-"] span,
+:root:not(.dark) [class*="bg-gradient-to-b"][class*="from-"] h3,
+:root:not(.dark) [class*="bg-gradient-to-b"][class*="from-"] button {
+  color: inherit !important;
+}
+
+/* Sidebar Navigation - garantir cores brancas */
+.sidebar-nav,
+.sidebar-nav * {
+  color: white !important;
+}
+
+.sidebar-nav .text-white\/80,
+.sidebar-nav .text-white\/60 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.sidebar-nav h3 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.sidebar-nav button {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.sidebar-nav button:hover,
+.sidebar-nav button.bg-white\/20 {
+  color: white !important;
+}
+
+/* Header Navigation - garantir cores brancas no modo claro */
+:root:not(.dark) .header-nav,
+:root:not(.dark) .header-nav > div {
+  color: white;
+}
+
+:root:not(.dark) .header-nav h2,
+:root:not(.dark) .header-nav svg {
+  color: white !important;
+  fill: white !important;
+}
+
+/* Garantir texto branco em headers com gradiente (páginas públicas) */
+[class*="bg-gradient-to-r"][class*="from-\[var\(--primary\)\]"] h1,
+[class*="bg-gradient-to-r"][class*="from-\[var\(--primary\)\]"] p,
+[class*="bg-gradient-to-r"][class*="from-\[var\(--primary\)\]"] .text-white {
+  color: white !important;
+}
+
+/* ===== CORREÇÕES ESPECÍFICAS PARA MODO ESCURO - PÁGINA SOBRE ===== */
+.dark .text-gray-700,
+.dark .text-gray-800,
+.dark .text-gray-900 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-gray-300 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-200 {
+  color: #e2e8f0 !important;
+}
+
+/* Forçar cores específicas para cards no modo escuro */
+.dark .bg-gray-800 p,
+.dark .bg-gray-800 span,
+.dark .bg-gray-800 h3 {
+  color: #e2e8f0 !important;
+}
+
+/* Timeline e cards de time no modo escuro */
+.dark .bg-gray-800 .text-gray-800,
+.dark .bg-gray-800 .text-gray-700,
+.dark .bg-gray-800 .text-gray-600 {
+  color: #e2e8f0 !important;
+}
+
+/* Forçar cores específicas para seção do time */
+.dark .bg-gray-800 h3 {
+  color: #f38220 !important;
+}
+
+.dark .bg-gray-800 span {
+  color: #e2e8f0 !important;
+}
+
+.dark .bg-gray-800 p {
+  color: #f1f5f9 !important;
+}
+
+.dark .bg-gray-800 a {
+  color: #f38220 !important;
+}
+
+
+/* ===== ANIMAÇÕES ===== */
+
+/* Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade In com deslocamento de baixo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In com deslocamento da esquerda */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fade Out */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Scale In */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Classes de animação */
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.4s ease-out forwards;
+}
+
+.animate-fadeOut {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* Transição de página */
+.page-transition-enter {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Stagger animation para listas */
+.stagger-item {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.05s; }
+.stagger-item:nth-child(2) { animation-delay: 0.1s; }
+.stagger-item:nth-child(3) { animation-delay: 0.15s; }
+.stagger-item:nth-child(4) { animation-delay: 0.2s; }
+.stagger-item:nth-child(5) { animation-delay: 0.25s; }
+.stagger-item:nth-child(6) { animation-delay: 0.3s; }
+.stagger-item:nth-child(7) { animation-delay: 0.35s; }
+.stagger-item:nth-child(8) { animation-delay: 0.4s; }
+.stagger-item:nth-child(9) { animation-delay: 0.45s; }
+.stagger-item:nth-child(10) { animation-delay: 0.5s; }
